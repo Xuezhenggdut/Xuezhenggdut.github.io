@@ -1,4 +1,4 @@
 <h2 class="home-section-heading" id="{{ include.id }}">
-  <svg aria-hidden="true" focusable="false" width="34" height="34" viewBox="0 0 256 256"><use href="{{ '/assets/icons/home-sections.svg' | relative_url }}#{{ include.icon }}"></use></svg>
+  {% include home-heading-icon.html icon=include.icon %}
   {{ include.title }}
 </h2>

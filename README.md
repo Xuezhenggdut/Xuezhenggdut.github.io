@@ -11,7 +11,7 @@ Add the English program name and project title for each grant to `_data/grants.y
 
 ## Selected publication figures
 
-The homepage shows the four most-cited journal papers. Each current thumbnail is Figure 1 from its linked paper. To add a figure, place it in `images/publications/` and set `figure` and `figure_alt` on the corresponding entry in `_data/publications.yml`. The Scholar update preserves both fields.
+The homepage shows the four most-cited journal papers and any additional journals marked `featured: true` in `_data/publications.yml`. The CATwin-IDS thumbnail is Figure 2 from the paper. The other four thumbnails are Figure 1 from their respective papers. To add a figure, place it in `images/publications/` and set `figure` and `figure_alt` on the paper's entry. The Scholar update preserves the selection and the figures.
 
 ## Links
 

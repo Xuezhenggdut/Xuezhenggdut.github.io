@@ -1,6 +1,7 @@
 ---
 permalink: /
-title: "<i class='fas fa-user' aria-hidden='true'></i> About me"
+title: "About me"
+title_icon: user-circle
 excerpt: "About me"
 author_profile: true
 redirect_from:
@@ -46,9 +47,10 @@ redirect_from:
 
 {% include home-section-heading.html id="-selected-publications" icon="book-open" title="Selected Publications" %}
 
-{% assign top_journal_pubs = site.data.publications.items | where: "type", "journal" | sort: "cited_by" | reverse %}
+{% assign ranked_journals = site.data.publications.items | where: "type", "journal" | sort: "cited_by" | reverse %}
 <div class="selected-pub-list">
-  {% for pub in top_journal_pubs limit: 4 %}
+  {% for pub in ranked_journals %}
+  {% if forloop.index > 4 and pub.featured != true %}{% continue %}{% endif %}
   <article class="selected-pub-item{% if pub.figure %} selected-pub-item--illustrated{% endif %}">
     {% if pub.figure %}
     <a class="selected-pub-figure" href="{{ pub.figure | relative_url | escape }}" aria-label="View full-size figure for {{ pub.title | escape }}">
@@ -102,7 +104,7 @@ redirect_from:
 - [Research on Resource Allocation and Collaborative Perception Technologies in Vehicular Edge Computing](http://xuezhenggdut.github.io/files/doctoral_thesis.pdf)
 - [Research on Data Transmission and Caching Strategies in Vehicular Networks](http://xuezhenggdut.github.io/files/master_thesis.pdf)
 
-{% include home-section-heading.html id="-open-source" icon="code-block" title="Open Source" %}
+{% include home-section-heading.html id="-open-source" icon="github" title="Open Source" %}
 
 - [Paper with code for communication and network](https://github.com/Xuezhenggdut/Paper_with_code_for_communication_and_network) ![GitHub Repo stars](https://img.shields.io/github/stars/Xuezhenggdut/Paper_with_code_for_communication_and_network.svg?style=flat-square&cacheSeconds=3600)
 - [learn how to research](https://github.com/Xuezhenggdut/learn_how_to_research) ![GitHub Repo stars](https://img.shields.io/github/stars/Xuezhenggdut/learn_how_to_research?style=flat-square)

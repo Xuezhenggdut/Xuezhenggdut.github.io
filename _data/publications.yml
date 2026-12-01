@@ -84,6 +84,9 @@ items:
     cited_by: 5
     scholar_url: "https://scholar.google.com/citations?view_op=view_citation&hl=zh-CN&user=QMijGnwAAAAJ&citation_for_view=QMijGnwAAAAJ:ufrVoPGSRksC"
     paper_url: "https://ieeexplore.ieee.org/abstract/document/11424308/"
+    featured: true
+    figure: "/images/publications/catwin-ids.webp"
+    figure_alt: "Vehicle networks connect to the digital twin and application layers of CATwin-IDS."
   - type: "conference"
     title: "CDiB-IDS: Contextual DistilBERT-Based Intrusion Detection System for IoV"
     authors: "Y Zhang, C Liu, Z Xue, J Pan, C Lane, G Han, Y Zeng"
