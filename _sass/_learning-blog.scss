@@ -42,7 +42,7 @@
     padding-bottom: 8px;
     border-bottom: 1px solid #b5cdc5;
     color: #233b45;
-    font: 550 27px / 1.2 $pub-serif;
+    font: 550 27px / 1.2 $site-serif;
     letter-spacing: -0.015em;
   }
 
@@ -60,7 +60,7 @@
   h3 {
     margin: 0;
     color: #364c50;
-    font: 600 17px / 1.45 $pub-sans;
+    font: 600 17px / 1.45 $site-sans;
   }
 }
 
@@ -147,7 +147,7 @@
   h2 {
     margin: 0;
     color: $home-teal;
-    font: 550 29px / 1.2 $pub-serif;
+    font: 550 29px / 1.2 $site-serif;
     font-variant-numeric: lining-nums tabular-nums;
     scroll-margin-top: 16px;
   }
@@ -171,7 +171,7 @@
 
   h3 {
     margin: 0;
-    font: 550 clamp(21px, 1.8vw, 24px) / 1.2 $pub-serif;
+    font: 550 clamp(21px, 1.8vw, 24px) / 1.2 $site-serif;
     letter-spacing: -0.015em;
     overflow-wrap: anywhere;
   }

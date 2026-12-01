@@ -1,53 +1,94 @@
-/* ==========================================================================
-   MASTHEAD
-   ========================================================================== */
-
+/* Site masthead */
 .masthead {
   position: relative;
-  border-bottom: 1px solid $border-color;
-  -webkit-animation: intro 0.3s both;
-          animation: intro 0.3s both;
-  -webkit-animation-delay: 0.15s;
-          animation-delay: 0.15s;
   z-index: 20;
+  border-bottom: 1px solid $home-rule;
+  background: #fff;
+}
 
-  &__inner-wrap {
-    @include container;
-    @include clearfix;
-    padding: 1em 1em 1em;
-    font-family: $sans-serif-narrow;
+.masthead__inner-wrap {
+  @include container;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0 28px;
+  padding: 6px 1em;
 
-    @include breakpoint($x-large) {
-      max-width: $x-large;
-    }
+  @include breakpoint($large) {
+    grid-template-columns: span(2.5 wide of 12) minmax(0, 1fr);
+    column-gap: 0;
+  }
 
-    nav {
-      z-index: 10;
-    }
+  @include breakpoint($x-large) { max-width: $x-large; }
 
-    a {
-      text-decoration: none;
-    }
+  a:focus-visible {
+    outline: 2px solid $home-teal;
+    outline-offset: 3px;
   }
 }
 
-.masthead__menu {
+.masthead__name {
+  justify-self: start;
+  color: #243e43;
+  font: 600 23px / 1.25 $site-serif;
+  letter-spacing: -0.025em;
+  text-decoration: none;
+}
 
-  ul {
-    margin: 0;
-    padding: 0;
-    clear: both;
-    list-style-type: none;
+.masthead__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: clamp(16px, 2.2vw, 30px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  > li { margin: 0; }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 43px;
+    padding: 3px 0 1px;
+    border-bottom: 2px solid transparent;
+    color: #485c5f;
+    font: 500 16px / 1.25 $site-sans;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.15s ease, border-color 0.15s ease;
+  }
+
+  svg, i { flex: none; color: $home-teal; }
+
+  a:hover, a:focus-visible { color: $home-teal; border-bottom-color: #a4c3b9; }
+
+  a[aria-current] {
+    border-bottom-color: $home-teal;
+    color: #234e53;
+    font-weight: 650;
   }
 }
 
-.masthead__menu-item {
-  display: block;
-  list-style-type: none;
-  white-space: nowrap;
+@media (max-width: 600px) {
+  .masthead__inner-wrap {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 8px 0;
+  }
 
-  &--lg {
-    padding-right: 2em;
-    font-weight: 700;
+  .masthead__name { font-size: 21px; }
+  .masthead__links { justify-content: space-between; gap: 0 8px; }
+  .masthead__links a { min-height: 37px; gap: 4px; font-size: 15px; }
+}
+
+@media (max-width: 380px) {
+  .masthead__links a {
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    min-width: 44px;
+    min-height: 44px;
+    font-size: 14px;
   }
 }

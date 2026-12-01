@@ -2,11 +2,12 @@
 main:
   - title: "About"
     url: /
-    icon: "fas fa-user"
+    symbol: user-circle
 
   - title: "Publications"
     url: /publications/
-    icon: "fas fa-book-open"
+    symbol: book-open
+    collection: publications
 
   # - title: "Talks"
   #   url: /talks/    
@@ -16,14 +17,15 @@ main:
 
   - title: "Learning"
     url: /learning/
-    icon: "fas fa-lightbulb"
+    symbol: lightbulb
     
   # - title: "Portfolio"
   #   url: /portfolio/
         
   - title: "Blog Posts"
     url: /year-archive/
-    icon: "fas fa-pen-nib"
+    symbol: pen-nib
+    collection: posts
     
   # - title: "CV"
   #   url: /cv/
