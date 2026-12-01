@@ -396,6 +396,8 @@ def parse_publications(
                 "scholar_url": scholar_url,
                 "paper_url": paper_url,
                 "added_on": previous.get("added_on") if previous else today,
+                "figure": previous.get("figure"),
+                "figure_alt": previous.get("figure_alt"),
             }
         )
 
@@ -425,8 +427,9 @@ def dump_yaml(items: list[dict[str, object]], stats: dict[str, int], output_path
         lines.append(f'    cited_by: {int(item["cited_by"])}')
         lines.append(f'    scholar_url: {yq(str(item["scholar_url"]))}')
         lines.append(f'    paper_url: {yq(str(item["paper_url"]))}')
-        if item.get("added_on"):
-            lines.append(f'    added_on: {yq(str(item["added_on"]))}')
+        for key in ("added_on", "figure", "figure_alt"):
+            if item.get(key):
+                lines.append(f"    {key}: {yq(str(item[key]))}")
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text("\n".join(lines) + "\n", encoding="utf-8")

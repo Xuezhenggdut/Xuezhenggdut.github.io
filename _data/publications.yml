@@ -12,6 +12,8 @@ items:
     cited_by: 151
     scholar_url: "https://scholar.google.com/citations?view_op=view_citation&hl=zh-CN&user=QMijGnwAAAAJ&citation_for_view=QMijGnwAAAAJ:u5HHmVD_uO8C"
     paper_url: "https://ieeexplore.ieee.org/abstract/document/10007043/"
+    figure: "/images/publications/service-caching-offloading.webp"
+    figure_alt: "Vehicles offload tasks to roadside edge nodes that cache services from the cloud."
   - type: "journal"
     title: "Two-Layer Distributed Content Caching for Infotainment Applications in VANETs"
     authors: "Z Xue, Y Liu, G Han, F Ayaz, Z Sheng, Y Wang"
@@ -20,6 +22,8 @@ items:
     cited_by: 32
     scholar_url: "https://scholar.google.com/citations?view_op=view_citation&hl=zh-CN&user=QMijGnwAAAAJ&citation_for_view=QMijGnwAAAAJ:d1gkVwhDpl0C"
     paper_url: "https://ieeexplore.ieee.org/abstract/document/9454455/"
+    figure: "/images/publications/two-layer-caching.webp"
+    figure_alt: "Two layers of content caches connect vehicles and roadside units to a content provider."
   - type: "journal"
     title: "DRL-Enhanced Vehicular Edge Caching Addressing Content Dynamics and Complex Intersections"
     authors: "C Liu, Z Xue, C Liao, J Kang, G Han"
@@ -28,6 +32,8 @@ items:
     cited_by: 23
     scholar_url: "https://scholar.google.com/citations?view_op=view_citation&hl=zh-CN&user=QMijGnwAAAAJ&citation_for_view=QMijGnwAAAAJ:UeHWp8X0CEIC"
     paper_url: "https://ieeexplore.ieee.org/abstract/document/10681467/"
+    figure: "/images/publications/intersection-caching.webp"
+    figure_alt: "Five roadside units cache content for vehicles approaching a four-way intersection."
   - type: "journal"
     title: "Joint Optimization of Task Offloading and Resource Allocation for Cooperative Perception in Vehicular Edge Computing Systems"
     authors: "Z Xue, C Liu, F Wen, G Han"
@@ -36,6 +42,8 @@ items:
     cited_by: 16
     scholar_url: "https://scholar.google.com/citations?view_op=view_citation&hl=zh-CN&user=QMijGnwAAAAJ&citation_for_view=QMijGnwAAAAJ:Tyk-4Ss8FVUC"
     paper_url: "https://ieeexplore.ieee.org/abstract/document/11073083/"
+    figure: "/images/publications/cooperative-perception.webp"
+    figure_alt: "An ego vehicle shares perception tasks with nearby vehicles and a roadside edge server."
   - type: "journal"
     title: "A Novel Dual-Layer Multi-Shard Blockchain Architecture for Vehicle Data Sharing"
     authors: "C Liu, K Ning, PT Mathiopoulos, Z Xue, G Han"
