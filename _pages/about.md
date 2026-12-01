@@ -81,6 +81,7 @@ redirect_from:
     <li>
       <strong>{{ grant.program | escape }}</strong><br>
       {{ grant.title | escape }}
+      {% if grant.principal_investigator %}<br>Principal Investigator (PI): {{ grant.principal_investigator | escape }}{% endif %}
     </li>
     {% endfor %}
   </ul>

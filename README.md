@@ -7,7 +7,7 @@ I am a Postdoctoral Researcher in Information and Communication Engineering at G
 
 ## Updating grants
 
-Add the English program name and project title for each grant to `_data/grants.yml`. The homepage lists grants in file order.
+Add the English program name and project title for each grant to `_data/grants.yml`. Set `principal_investigator` to show who leads the project. The homepage lists grants in file order.
 
 ## Links
 
