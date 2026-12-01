@@ -1,52 +1,60 @@
 ---
 layout: archive
 permalink: /year-archive/
-title: "Blog posts"
+title: "Blog Posts"
 author_profile: true
+archive_class: blog-archive
+title_icon: pen-nib
 redirect_from:
   - /wordpress/blog-posts/
 ---
 
-{% include base_path %}
 {% assign sorted_posts = site.posts | sort: "date" | reverse %}
-{% capture written_year %}None{% endcapture %}
-{% for post in sorted_posts %}
-  {% capture year %}{{ post.date | date: '%Y' }}{% endcapture %}
-  {% if year != written_year %}
-    <h2 id="{{ year | slugify }}" class="archive__subtitle blog-year">{{ year }}</h2>
-    {% capture written_year %}{{ year }}{% endcapture %}
-  {% endif %}
+{% assign years = sorted_posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+{% if years.size > 1 %}
+  <nav class="archive-jumps" aria-label="Blog posts by year">
+    <span aria-hidden="true">By year</span>
+    {% for year in years %}
+      <a href="#{{ year.name }}" data-ss-opts='{"excludeWithin":[".archive-jumps"]}'>{{ year.name }}</a>
+    {% endfor %}
+  </nav>
+{% endif %}
 
-  <article class="blog-card" itemscope itemtype="http://schema.org/BlogPosting">
-    <h3 class="blog-card-title" itemprop="headline">
-      <a href="{{ base_path }}{{ post.url }}" rel="permalink">{{ post.title }}</a>
-    </h3>
-
-    <div class="blog-meta-table">
-      <div class="blog-meta-row">
-        <span class="blog-meta-key">Date</span>
-        <span class="blog-meta-val"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time></span>
+<div class="blog-index">
+  {% for year in years %}
+    <section class="blog-year-group" aria-labelledby="{{ year.name }}">
+      <header class="blog-year-heading">
+        <h2 id="{{ year.name }}">{{ year.name }}</h2>
+        <span>{{ year.items.size }} {% if year.items.size == 1 %}post{% else %}posts{% endif %}</span>
+      </header>
+      <div class="blog-entries">
+        {% for post in year.items %}
+          <article class="blog-entry" itemscope itemtype="https://schema.org/BlogPosting">
+            <time itemprop="datePublished" datetime="{{ post.date | date_to_xmlschema }}" aria-label="{{ post.date | date: '%B %e, %Y' }}">{{ post.date | date: "%b %e" }}</time>
+            <div>
+              <h3 itemprop="headline"><a href="{{ post.url | relative_url | escape }}" rel="permalink" itemprop="url">{{ post.title | escape }}</a></h3>
+              {% if post.layout == 'protected-post' %}
+                <p class="blog-access"><i class="fas fa-lock" aria-hidden="true"></i> Password protected</p>
+              {% else %}
+                {% assign summary = post.excerpt | markdownify | strip_html | normalize_whitespace | strip %}
+                {% assign title_text = post.title | strip_html | normalize_whitespace | strip %}
+                {% assign title_prefix = title_text | append: ' ' %}
+                {% assign beginning = summary | slice: 0, title_prefix.size %}
+                {% if beginning == title_prefix %}{% assign summary = summary | remove_first: title_prefix %}{% endif %}
+                {% if summary != empty and summary != title_text %}
+                  <p class="blog-excerpt" itemprop="description">{{ summary | truncate: 180 | escape_once }}</p>
+                {% endif %}
+              {% endif %}
+              {% if post.categories.size > 0 %}
+                <p class="blog-topics"><span class="visually-hidden">Categories </span>{{ post.categories | join: ' · ' | escape }}</p>
+              {% endif %}
+              {% if post.tags.size > 0 %}
+                <p class="blog-topics" itemprop="keywords"><span class="visually-hidden">Tags </span>{{ post.tags | join: ' · ' | escape }}</p>
+              {% endif %}
+            </div>
+          </article>
+        {% endfor %}
       </div>
-      {% if post.categories and post.categories.size > 0 %}
-      <div class="blog-meta-row">
-        <span class="blog-meta-key">Category</span>
-        <span class="blog-meta-val">{{ post.categories | join: ", " }}</span>
-      </div>
-      {% endif %}
-      {% if post.tags and post.tags.size > 0 %}
-      <div class="blog-meta-row">
-        <span class="blog-meta-key">Tags</span>
-        <span class="blog-meta-val">{{ post.tags | join: ", " }}</span>
-      </div>
-      {% endif %}
-    </div>
-
-    {% if post.excerpt %}
-      <p class="blog-card-excerpt" itemprop="description">{{ post.excerpt | markdownify | strip_html | truncate: 180 }}</p>
-    {% endif %}
-
-    <p class="blog-card-actions">
-      <a class="blog-read-link" href="{{ base_path }}{{ post.url }}" rel="permalink">Read Post</a>
-    </p>
-  </article>
-{% endfor %}
+    </section>
+  {% endfor %}
+</div>

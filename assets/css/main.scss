@@ -350,95 +350,6 @@ $home-rule: #e4ebe8;
   cursor: pointer;
 }
 
-/* Blog archive card/table style */
-.blog-year {
-  margin-top: 1.5rem;
-  margin-bottom: 0.7rem;
-}
-
-.blog-card {
-  margin-bottom: 0.9rem;
-  padding: 0.8rem 0.92rem;
-  border: 1px solid #dfe6f1;
-  border-radius: 9px;
-  background: #fbfdff;
-}
-
-.blog-card-title {
-  margin: 0 0 0.35rem;
-  font-size: 1.02rem;
-  line-height: 1.35;
-}
-
-.blog-card-title a {
-  color: #1d334e;
-  text-decoration: none;
-}
-
-.blog-card-title a:hover {
-  text-decoration: underline;
-}
-
-.blog-meta-table {
-  margin-bottom: 0.45rem;
-  border: 1px solid #d6e0ee;
-  border-radius: 7px;
-  overflow: hidden;
-  background: #fff;
-}
-
-.blog-meta-row {
-  display: grid;
-  grid-template-columns: 7rem 1fr;
-}
-
-.blog-meta-row + .blog-meta-row {
-  border-top: 1px solid #e4eaf4;
-}
-
-.blog-meta-key {
-  padding: 0.3rem 0.5rem;
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: #315173;
-  background: #eef4ff;
-  border-right: 1px solid #d6e0ee;
-}
-
-.blog-meta-val {
-  padding: 0.3rem 0.56rem;
-  font-size: 0.82rem;
-  color: #33485f;
-  background: #fff;
-}
-
-.blog-card-excerpt {
-  margin: 0 0 0.38rem;
-  font-size: 0.88rem;
-  color: #435567;
-}
-
-.blog-card-actions {
-  margin: 0;
-}
-
-.blog-read-link {
-  display: inline-block;
-  padding: 0.2rem 0.5rem;
-  border: 1px solid #b7c8df;
-  border-radius: 999px;
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: #2a4869;
-  text-decoration: none;
-  background: #edf3ff;
-}
-
-.blog-read-link:hover {
-  border-color: #99b1d2;
-  background: #e4edff;
-}
-
 /* Remove empty footer shell after footer content is disabled */
 .page__footer {
   margin-top: 0;
@@ -451,7 +362,7 @@ $home-rule: #e4ebe8;
   padding: 0;
 }
 
-/* Publications archive */
+/* Typography shared by the academic archives */
 @font-face {
   font-family: "STIX Two Text";
   src: url("../fonts/publications/stix-two-text.woff2") format("woff2");
@@ -479,7 +390,7 @@ $home-rule: #e4ebe8;
 $pub-serif: "STIX Two Text", Georgia, serif;
 $pub-sans: "Source Sans 3", "Segoe UI", sans-serif;
 
-.publication-archive {
+.publication-archive, .learning-archive, .blog-archive {
   font-family: $pub-sans;
   color: #263b40;
 
@@ -494,6 +405,8 @@ $pub-sans: "Source Sans 3", "Segoe UI", sans-serif;
     outline-offset: 3px;
   }
 }
+
+@import "learning-blog";
 
 .pub-index {
   max-width: 880px;

@@ -1,0 +1,180 @@
+- title: Courses
+  id: courses
+  groups:
+    - links:
+        - name: China University MOOC
+          url: https://www.icourse163.org/
+        - name: Bilibili
+          url: https://www.bilibili.com/
+        - name: YouTube
+          url: https://www.youtube.com/
+        - name: XuetangX
+          url: https://www.xuetangx.com/
+
+- title: Coding agents
+  id: agent-coding
+  groups:
+    - links:
+        - name: AI agent tutorial
+          url: https://www.runoob.com/ai-agent/ai-agent-tutorial.html
+        - name: Claude Code
+          url: https://www.runoob.com/claude-code/claude-code-tutorial.html
+        - name: Codex
+          url: https://www.runoob.com/codex/codex-tutorial.html
+
+- title: Research
+  id: research
+  groups:
+    - title: Research methods
+      id: experience--methods--tips--skills
+      links:
+        - name: My notes on learning how to research
+          url: https://github.com/Xuezhenggdut/learn_how_to_research
+    - title: Literature search
+      id: search
+      format: annotated
+      links:
+        - name: Google Scholar
+          url: https://scholar.google.com/
+          note: Scholarly literature and citations
+        - name: IEEE Xplore
+          url: https://ieeexplore.ieee.org/Xplore/home.jsp
+          note: IEEE journals and proceedings
+        - name: ACM Digital Library
+          url: https://dl.acm.org/
+          note: Computing journals and proceedings
+        - name: Web of Science
+          url: 'https://access.clarivate.com/login?app=wos&alternative=true&shibShireURL=https:%2F%2Fwww.webofknowledge.com%2F%3Fauth%3DShibboleth&shibReturnURL=https:%2F%2Fwww.webofknowledge.com%2F&roaming=true'
+          note: Citation indexes
+        - name: Engineering Village
+          url: https://www.engineeringvillage.com/home.url
+          note: Engineering literature databases
+        - name: dblp
+          url: https://dblp.org/
+          note: Computer science bibliography
+        - name: LetPub
+          url: http://www.letpub.com.cn/index.php?page=journalapp
+          note: Journal information
+        - name: Sci-Hub
+          url: https://sci-hub.se/
+          note: Research articles
+        - name: arXiv
+          url: https://arxiv.org/
+          note: Open-access preprints
+        - name: Conference Partner
+          url: https://www.myhuiban.com/
+          note: Conference listings
+        - name: WikiCFP
+          url: http://www.wikicfp.com/cfp/
+          note: Calls for papers
+    - title: Societies, journals & talks
+      id: academic-organizations--journal--talk
+      format: columns
+      links:
+        - name: CIC · 中国通信学会
+          url: https://www.china-cic.cn/web/home/index
+        - name: CIE · 中国电子学会
+          url: https://cietest.yesky.com/
+          talks: https://space.bilibili.com/1454682866/channel/series
+        - name: CAA · 中国自动化学会
+          url: http://www.caa.org.cn/
+          talks: 'https://space.bilibili.com/516719758/video?tid=0&pn=3&keyword=&order=pubdate'
+        - name: Infocomm Journal
+          url: http://www.infocomm-journal.com/qkq/CN/jcim/home.shtml
+          talks: https://space.bilibili.com/581486599?spm_id_from=333.337.search-card.all.click
+        - name: ISAC talks
+          url: https://space.bilibili.com/628306392?spm_id_from=333.337.search-card.all.click
+        - name: JEIT
+          url: https://jeit.ac.cn/
+          talks: https://space.bilibili.com/1554640901?spm_id_from=333.337.search-card.all.click
+        - name: Chaspark · 黄大年茶思屋
+          url: https://www.chaspark.com/#/home
+        - name: NSFC
+          url: https://www.nsfc.gov.cn/
+    - title: Papers with code
+      id: paper-with-code
+      links:
+        - name: Papers with Code
+          url: https://paperswithcode.com/
+        - name: My collection of communications and networking papers with code
+          url: https://github.com/Xuezhenggdut/Paper_with_code_for_communication_and_network
+    - title: Writing
+      id: writing
+      links:
+        - name: IEEE Template Selector
+          url: https://template-selector.ieee.org/secure/templateSelector/publicationType
+        - name: Overleaf
+          url: https://www.overleaf.com/
+        - name: GDUT Beamer theme
+          url: https://cn.overleaf.com/latex/templates/gdut-beamer-theme/kxsdckcqwnzf
+
+- title: Other resources
+  id: others
+  groups:
+    - title: Public directories
+      id: public-resource-navigation
+      links:
+        - name: Xue8nav · 学吧导航
+          url: https://www.xue8nav.com/
+        - name: Dajiadaohang · 打假导航（国家部门集合）
+          url: http://www.dajiadaohang.com/Index/index.html
+    - title: E-books
+      id: e-book
+      links:
+        - name: Jiumodiary · 鸠摩搜索
+          url: https://www.jiumodiary.com/
+        - name: Z-Library
+          url: https://z-lib.io/
+    - title: Photography
+      id: photo
+      links:
+        - name: Unsplash
+          url: https://unsplash.com/
+        - name: Pexels
+          url: https://www.pexels.com/zh-cn/
+        - name: Pixabay
+          url: https://pixabay.com/zh/
+        - name: Freepik
+          url: https://www.freepik.com/
+    - title: Wallpapers
+      id: wallpaper
+      links:
+        - name: Wallhaven
+          url: https://wallhaven.cc/
+        - name: Wallpaper Abyss
+          url: https://wall.alphacoders.com/
+        - name: Jijianbizhi · 极简壁纸
+          url: https://bz.zzzmh.cn/index
+    - title: Vector icons
+      id: vector-icon
+      links:
+        - name: Iconfont
+          url: https://www.iconfont.cn/
+        - name: Iconfinder
+          url: https://www.iconfinder.com/
+    - title: PNGs for slides
+      id: png-for-pptps
+      links:
+        - name: pngimg
+          url: https://pngimg.com/
+        - name: CleanPNG
+          url: https://www.cleanpng.com/
+    - title: GIFs
+      id: gif
+      links:
+        - name: Tenor
+          url: https://tenor.com/zh-CN/
+    - title: Fonts
+      id: font
+      links:
+        - name: 100font
+          url: https://www.100font.com/
+        - name: FontSpace
+          url: https://www.fontspace.com/
+    - title: Slide templates
+      id: ppt
+      links:
+        - name: OfficePLUS
+          url: https://www.officeplus.cn/
+        - name: 51PPT
+          url: https://www.51pptmoban.com/
