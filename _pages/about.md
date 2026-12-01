@@ -79,12 +79,8 @@ redirect_from:
   <ul>
     {% for grant in site.data.grants %}
     <li>
-      <strong>{{ grant.program | escape }} ({{ grant.year | escape }})</strong><br>
-      {{ grant.title | escape }}<br>
-      {% if grant.title_zh %}<span lang="zh-Hans">{{ grant.title_zh | escape }}</span><br>{% endif %}
-      {% if grant.role %}{{ grant.role | escape }} · {% endif %}
-      {{ grant.status | escape }}{% if grant.amount %} ({{ grant.amount | escape }}){% endif %}
-      {% if grant.source_url %} · <a href="{{ grant.source_url | escape }}">Public notice</a>{% endif %}
+      <strong>{{ grant.program | escape }}</strong><br>
+      {{ grant.title | escape }}
     </li>
     {% endfor %}
   </ul>
