@@ -82,7 +82,7 @@ redirect_from:
 
 {% if site.data.grants.size > 0 %}
 <section aria-labelledby="grants">
-  {% include home-section-heading.html id="grants" icon="trophy" title="Grants" %}
+  {% include home-section-heading.html id="grants" icon="file-text" title="Grants" %}
   <ul>
     {% for grant in site.data.grants %}
     <li>
