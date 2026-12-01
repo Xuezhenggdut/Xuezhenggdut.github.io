@@ -59,18 +59,7 @@ redirect_from:
     {% endif %}
     <div class="selected-pub-content">
       <h3 class="selected-pub-title"><a href="{{ pub.paper_url | default: pub.scholar_url | escape }}" target="_blank" rel="noopener noreferrer">{{ pub.title | escape }}</a></h3>
-      <p class="selected-pub-authors">
-        {%- assign authors = pub.authors | split: ',' -%}
-        {%- for author in authors -%}
-          {%- assign name = author | strip -%}
-          {%- if name == 'Z Xue' or name == 'Zheng Xue' -%}
-            <strong>{{ name | escape }}</strong>
-          {%- else -%}
-            {{ name | escape }}
-          {%- endif -%}
-          {%- unless forloop.last %}, {% endunless -%}
-        {%- endfor -%}
-      </p>
+      <p class="selected-pub-authors">{% include publication-authors.html names=pub.authors %}</p>
       <p class="selected-pub-venue"><em>{{ pub.venue | escape }}</em>, {{ pub.year }}</p>
       <a class="selected-pub-citations" href="{{ pub.scholar_url | escape }}" target="_blank" rel="noopener noreferrer">Cited by <strong>{{ pub.cited_by }}</strong></a>
     </div>
@@ -82,7 +71,7 @@ redirect_from:
 
 {% if site.data.grants.size > 0 %}
 <section aria-labelledby="grants">
-  {% include home-section-heading.html id="grants" icon="file-text" title="Grants" %}
+  {% include home-section-heading.html id="grants" icon="trophy" title="Grants" %}
   <ul>
     {% for grant in site.data.grants %}
     <li>

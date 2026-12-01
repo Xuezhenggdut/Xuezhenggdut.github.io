@@ -1,0 +1,22 @@
+<section class="pub-block" id="pub-{{ include.kind }}" data-block="{{ include.kind }}" aria-labelledby="pub-{{ include.kind }}-heading">
+  <h2 id="pub-{{ include.kind }}-heading" class="pub-section-title">{{ include.title }}</h2>
+  {% assign years = include.papers | group_by: "year" %}
+  {% for year_group in years %}
+  <div class="pub-year-group">
+    {% assign year = year_group.name | plus: 0 %}
+    <h3 class="pub-year">{% if year > 0 %}{{ year }}{% else %}Undated{% endif %}</h3>
+    <ul class="pub-list">
+      {% for pub in year_group.items %}
+      <li class="pub-item">
+        <h4 class="pub-title"><a class="pub-title-link" href="{{ pub.paper_url | default: pub.scholar_url | escape }}" target="_blank" rel="noopener noreferrer">{{ pub.title | escape }}</a></h4>
+        <p class="pub-authors">{% include publication-authors.html names=pub.authors %}</p>
+        <p class="pub-details">
+          <em class="pub-venue">{{ pub.venue | escape }}</em>
+          <a class="pub-cite-link" href="{{ pub.scholar_url | escape }}" target="_blank" rel="noopener noreferrer" aria-label="Cited by {{ pub.cited_by }} on Google Scholar for {{ pub.title | escape }}">Cited by {{ pub.cited_by }}</a>
+        </p>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endfor %}
+</section>

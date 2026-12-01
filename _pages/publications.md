@@ -1,101 +1,63 @@
 ---
 layout: archive
 title: "Publications"
+title_icon: book-open
+archive_class: publication-archive
 permalink: /publications/
 author_profile: true
 ---
 {% assign author = site.data.authors[page.author] | default: site.author %}
-{% assign pubs = site.data.publications.items %}
-{% assign journal_pubs = pubs | where: "type", "journal" | sort: "year" | reverse %}
-{% assign conference_pubs = pubs | where: "type", "conference" | sort: "year" | reverse %}
-{% assign scholar_profile = site.data.publications.profile %}
+{% assign data = site.data.publications %}
+{% assign journals = data.items | where: "type", "journal" | sort: "year" | reverse %}
+{% assign conferences = data.items | where: "type", "conference" | sort: "year" | reverse %}
 
-{% if author.googlescholar %}
-<p class="pub-meta-note">
-  Data source: <a href="{{ author.googlescholar }}">Google Scholar</a>.
-  {% if scholar_profile %}
-  <span class="pub-dot">&middot;</span>Citations {{ scholar_profile.citations }}
-  <span class="pub-dot">&middot;</span>h-index {{ scholar_profile.h_index }}
-  <span class="pub-dot">&middot;</span>i10-index {{ scholar_profile.i10_index }}
+<div class="pub-index">
+  <div class="pub-summary">
+    {% if data.profile %}
+    <dl class="pub-metrics" aria-label="Google Scholar metrics">
+      <div><dt>Citations</dt><dd>{{ data.profile.citations | default: "—" }}</dd></div>
+      <div><dt>h-index</dt><dd>{{ data.profile.h_index | default: "—" }}</dd></div>
+      <div><dt>i10-index</dt><dd>{{ data.profile.i10_index | default: "—" }}</dd></div>
+    </dl>
+    {% endif %}
+    {% if author.googlescholar or data.updated_at %}
+    <div class="pub-source">
+      {% if author.googlescholar %}<a href="{{ author.googlescholar | escape }}">Google Scholar <span aria-hidden="true">↗</span></a>{% endif %}
+      {% if data.updated_at %}<span>Updated <time datetime="{{ data.updated_at | date: '%Y-%m-%d' }}">{{ data.updated_at | date: "%-d %b %Y" }}</time></span>{% endif %}
+    </div>
+    {% endif %}
+  </div>
+
+  {% if journals.size > 0 and conferences.size > 0 %}
+  <div class="pub-filter" role="group" aria-label="Filter publications by type" hidden>
+    <button type="button" data-filter="all" aria-pressed="true" aria-controls="pub-journal pub-conference">All <span>{{ journals.size | plus: conferences.size }}</span></button>
+    <button type="button" data-filter="journal" aria-pressed="false" aria-controls="pub-journal pub-conference">Journals <span>{{ journals.size }}</span></button>
+    <button type="button" data-filter="conference" aria-pressed="false" aria-controls="pub-journal pub-conference">Conferences <span>{{ conferences.size }}</span></button>
+  </div>
   {% endif %}
-</p>
-{% endif %}
 
-<div class="pub-filter" role="tablist" aria-label="Publication Type Filter">
-  <button class="pub-filter-btn is-active" type="button" data-filter="all">All</button>
-  <button class="pub-filter-btn" type="button" data-filter="journal">Journal</button>
-  <button class="pub-filter-btn" type="button" data-filter="conference">Conference</button>
+  {% if journals.size > 0 %}{% include publication-group.html kind="journal" title="Journal Articles" papers=journals %}{% endif %}
+  {% if conferences.size > 0 %}{% include publication-group.html kind="conference" title="Conference Papers" papers=conferences %}{% endif %}
 </div>
-
-<section class="pub-block" data-block="journal">
-  <h2 class="pub-section-title"><i class="fas fa-book-open" aria-hidden="true"></i> Journal Articles</h2>
-  <div class="pub-list">
-    {% for pub in journal_pubs %}
-      <article class="pub-item" data-type="{{ pub.type }}">
-        <span class="pub-label">J{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
-        <div class="pub-content">
-          <p class="pub-title"><a class="pub-title-link" href="{{ pub.paper_url | default: pub.scholar_url }}" target="_blank" rel="noopener noreferrer">{{ pub.title }}</a></p>
-          <p class="pub-authors">{{ pub.authors }}</p>
-          <p class="pub-venue"><em>{{ pub.venue }}</em>, {{ pub.year }}</p>
-          <p class="pub-links">
-            <a class="pub-cite-link" href="{{ pub.scholar_url }}" target="_blank" rel="noopener noreferrer">
-              <span class="pub-cite-box">
-                <span class="pub-cite-label">Citation</span>
-                <span class="pub-cite-value">{{ pub.cited_by }}</span>
-              </span>
-            </a>
-          </p>
-        </div>
-      </article>
-    {% endfor %}
-  </div>
-</section>
-
-<section class="pub-block" data-block="conference">
-  <h2 class="pub-section-title"><i class="fas fa-microphone-lines" aria-hidden="true"></i> Conference Papers</h2>
-  <div class="pub-list">
-    {% for pub in conference_pubs %}
-      <article class="pub-item" data-type="{{ pub.type }}">
-        <span class="pub-label pub-label-conf">C{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
-        <div class="pub-content">
-          <p class="pub-title"><a class="pub-title-link" href="{{ pub.paper_url | default: pub.scholar_url }}" target="_blank" rel="noopener noreferrer">{{ pub.title }}</a></p>
-          <p class="pub-authors">{{ pub.authors }}</p>
-          <p class="pub-venue"><em>{{ pub.venue }}</em>, {{ pub.year }}</p>
-          <p class="pub-links">
-            <a class="pub-cite-link" href="{{ pub.scholar_url }}" target="_blank" rel="noopener noreferrer">
-              <span class="pub-cite-box">
-                <span class="pub-cite-label">Citation</span>
-                <span class="pub-cite-value">{{ pub.cited_by }}</span>
-              </span>
-            </a>
-          </p>
-        </div>
-      </article>
-    {% endfor %}
-  </div>
-</section>
 
 <script>
   (function () {
-    var buttons = Array.prototype.slice.call(document.querySelectorAll(".pub-filter-btn"));
-    var blocks = Array.prototype.slice.call(document.querySelectorAll(".pub-block"));
+    const filters = document.querySelector(".pub-filter");
+    if (!filters) return;
 
-    function setFilter(filter) {
-      buttons.forEach(function (btn) {
-        btn.classList.toggle("is-active", btn.getAttribute("data-filter") === filter);
-      });
-
-      blocks.forEach(function (block) {
-        var blockType = block.getAttribute("data-block");
-        var visible = filter === "all" || filter === blockType;
-        block.style.display = visible ? "" : "none";
-      });
-    }
-
-    buttons.forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        setFilter(btn.getAttribute("data-filter"));
+    const buttons = filters.querySelectorAll("button");
+    const groups = document.querySelectorAll(".pub-block");
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        const type = button.dataset.filter;
+        buttons.forEach(function (option) {
+          option.setAttribute("aria-pressed", String(option === button));
+        });
+        groups.forEach(function (group) {
+          group.hidden = type !== "all" && group.dataset.block !== type;
+        });
       });
     });
+    filters.hidden = false;
   })();
 </script>
