@@ -19,7 +19,9 @@ jobs:
           python-version: "3.12"
 
       - name: Update publication data
-        run: python scripts/update_scholar_publications.py --user QMijGnwAAAAJ --lang zh-CN --skip-paper-links
+        run: |
+          python -m pip install "PyYAML>=6,<7"
+          python scripts/update_scholar_publications.py --user QMijGnwAAAAJ --lang zh-CN --skip-paper-links
 
       - name: Commit and push changes
         run: |

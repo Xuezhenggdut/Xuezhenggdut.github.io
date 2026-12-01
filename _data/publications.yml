@@ -1,6 +1,6 @@
-updated_at: "2026-10-13"
+updated_at: "2026-12-01"
 profile:
-  citations: 245
+  citations: 263
   h_index: 6
   i10_index: 4
 items:
@@ -9,7 +9,7 @@ items:
     authors: "Z Xue, C Liu, C Liao, G Han, Z Sheng"
     venue: "IEEE Transactions on Vehicular Technology 72 (5), 6709-6722"
     year: 2023
-    cited_by: 147
+    cited_by: 151
     scholar_url: "https://scholar.google.com/citations?view_op=view_citation&hl=zh-CN&user=QMijGnwAAAAJ&citation_for_view=QMijGnwAAAAJ:u5HHmVD_uO8C"
     paper_url: "https://ieeexplore.ieee.org/abstract/document/10007043/"
   - type: "journal"
@@ -17,7 +17,7 @@ items:
     authors: "Z Xue, Y Liu, G Han, F Ayaz, Z Sheng, Y Wang"
     venue: "IEEE Internet of Things Journal 9 (3), 1696-1711"
     year: 2021
-    cited_by: 31
+    cited_by: 32
     scholar_url: "https://scholar.google.com/citations?view_op=view_citation&hl=zh-CN&user=QMijGnwAAAAJ&citation_for_view=QMijGnwAAAAJ:d1gkVwhDpl0C"
     paper_url: "https://ieeexplore.ieee.org/abstract/document/9454455/"
   - type: "journal"
@@ -25,7 +25,7 @@ items:
     authors: "C Liu, Z Xue, C Liao, J Kang, G Han"
     venue: "IEEE Internet of Things Journal 12 (2), 1732-1745"
     year: 2024
-    cited_by: 22
+    cited_by: 23
     scholar_url: "https://scholar.google.com/citations?view_op=view_citation&hl=zh-CN&user=QMijGnwAAAAJ&citation_for_view=QMijGnwAAAAJ:UeHWp8X0CEIC"
     paper_url: "https://ieeexplore.ieee.org/abstract/document/10681467/"
   - type: "journal"
@@ -33,9 +33,17 @@ items:
     authors: "Z Xue, C Liu, F Wen, G Han"
     venue: "IEEE Transactions on Vehicular Technology 74 (12), 19237-19251"
     year: 2025
-    cited_by: 15
+    cited_by: 16
     scholar_url: "https://scholar.google.com/citations?view_op=view_citation&hl=zh-CN&user=QMijGnwAAAAJ&citation_for_view=QMijGnwAAAAJ:Tyk-4Ss8FVUC"
     paper_url: "https://ieeexplore.ieee.org/abstract/document/11073083/"
+  - type: "journal"
+    title: "A Novel Dual-Layer Multi-Shard Blockchain Architecture for Vehicle Data Sharing"
+    authors: "C Liu, K Ning, PT Mathiopoulos, Z Xue, G Han"
+    venue: "IEEE Transactions on Mobile Computing 25 (7), 9468-9486"
+    year: 2026
+    cited_by: 8
+    scholar_url: "https://scholar.google.com/citations?view_op=view_citation&hl=zh-CN&user=QMijGnwAAAAJ&citation_for_view=QMijGnwAAAAJ:_FxGoFyzp5QC"
+    paper_url: "https://ieeexplore.ieee.org/document/11361184/"
   - type: "journal"
     title: "Received Signal Strength-Based Wireless Source Localization with Inaccurate Anchor Positions"
     authors: "Y Liu, G Han, Y Wang, Z Xue, J Chen, C Liu"
@@ -47,25 +55,25 @@ items:
   - type: "journal"
     title: "A Novel Grouping-Based Rate-Splitting Multiple Access Scheme Against Internal Eavesdropping"
     authors: "C Liu, J Pan, Z Xue, Y Mao, G Han"
-    venue: "IEEE Wireless Communications Letters"
-    year: 2025
+    venue: "IEEE Wireless Communications Letters 15, 26-30"
+    year: 2026
     cited_by: 6
     scholar_url: "https://scholar.google.com/citations?view_op=view_citation&hl=zh-CN&user=QMijGnwAAAAJ&citation_for_view=QMijGnwAAAAJ:W7OEmFMy1HYC"
     paper_url: "https://ieeexplore.ieee.org/abstract/document/11184798/"
   - type: "journal"
-    title: "A Novel Dual-Layer Multi-Shard Blockchain Architecture for Vehicle Data Sharing"
-    authors: "C Liu, K Ning, PT Mathiopoulos, Z Xue, G Han"
-    venue: "IEEE Transactions on Mobile Computing"
+    title: "Cybertwin-Enhanced Distributed Authentication with Lightweight Cryptography for Secure Internet of Vehicles"
+    authors: "C Liu, H Wei, Z Xue, J Kang, X Xu, G Han"
+    venue: "IEEE Transactions on Vehicular Technology 75 (7), 12252-12268"
     year: 2026
-    cited_by: 4
-    scholar_url: "https://scholar.google.com/citations?view_op=view_citation&hl=zh-CN&user=QMijGnwAAAAJ&citation_for_view=QMijGnwAAAAJ:_FxGoFyzp5QC"
-    paper_url: "https://scholar.google.com/citations?view_op=view_citation&hl=zh-CN&user=QMijGnwAAAAJ&citation_for_view=QMijGnwAAAAJ:_FxGoFyzp5QC"
+    cited_by: 6
+    scholar_url: "https://scholar.google.com/citations?view_op=view_citation&hl=zh-CN&user=QMijGnwAAAAJ&citation_for_view=QMijGnwAAAAJ:YsMSGLbcyi4C"
+    paper_url: "https://ieeexplore.ieee.org/abstract/document/11355873/"
   - type: "journal"
     title: "CATwin-IDS: Context-Aware Intrusion Detection System for Both in-Vehicle and External-Vehicle Networks via Digital Twin"
     authors: "C Liu, Y Zhang, Z Xue, Z Sheng, J Kang, G Han"
-    venue: "IEEE Transactions on Intelligent Transportation Systems"
+    venue: "IEEE Transactions on Intelligent Transportation Systems 27 (7), 8795-8809"
     year: 2026
-    cited_by: 3
+    cited_by: 5
     scholar_url: "https://scholar.google.com/citations?view_op=view_citation&hl=zh-CN&user=QMijGnwAAAAJ&citation_for_view=QMijGnwAAAAJ:ufrVoPGSRksC"
     paper_url: "https://ieeexplore.ieee.org/abstract/document/11424308/"
   - type: "conference"
@@ -84,14 +92,6 @@ items:
     cited_by: 3
     scholar_url: "https://scholar.google.com/citations?view_op=view_citation&hl=zh-CN&user=QMijGnwAAAAJ&citation_for_view=QMijGnwAAAAJ:9yKSN-GCB0IC"
     paper_url: "https://ieeexplore.ieee.org/abstract/document/9931202/"
-  - type: "journal"
-    title: "Cybertwin-Enhanced Distributed Authentication with Lightweight Cryptography for Secure Internet of Vehicles"
-    authors: "C Liu, H Wei, Z Xue, J Kang, X Xu, G Han"
-    venue: "IEEE Transactions on Vehicular Technology"
-    year: 2026
-    cited_by: 2
-    scholar_url: "https://scholar.google.com/citations?view_op=view_citation&hl=zh-CN&user=QMijGnwAAAAJ&citation_for_view=QMijGnwAAAAJ:YsMSGLbcyi4C"
-    paper_url: "https://ieeexplore.ieee.org/abstract/document/11355873/"
   - type: "conference"
     title: "Generalized Rate Splitting for Enhanced Max-Min Fairness in Weak-User RSMA Systems"
     authors: "J Pan, C Liu, Z Xue, Y Zhang, Z Zheng, Y Cheng, MUF Qaisar, G Han"
@@ -100,6 +100,14 @@ items:
     cited_by: 1
     scholar_url: "https://scholar.google.com/citations?view_op=view_citation&hl=zh-CN&user=QMijGnwAAAAJ&citation_for_view=QMijGnwAAAAJ:Y0pCki6q_DkC"
     paper_url: "https://ieeexplore.ieee.org/abstract/document/11174278/"
+  - type: "conference"
+    title: "A Dynamic Group Management and Authentication Scheme for Internet of Vehicles Using Chinese Remainder Theorem"
+    authors: "G Chen, C Liu, Z Xue, L Li, L Liu, G Han"
+    venue: "2025 IEEE 102nd Vehicular Technology Conference (VTC2025-Fall), 1-6"
+    year: 2025
+    cited_by: 1
+    scholar_url: "https://scholar.google.com/citations?view_op=view_citation&hl=zh-CN&user=QMijGnwAAAAJ&citation_for_view=QMijGnwAAAAJ:WF5omc3nYNoC"
+    paper_url: "https://ieeexplore.ieee.org/abstract/document/11310570/"
   - type: "conference"
     title: "An Attention Mechanism Spatio-Temporal Graph Framework for Misbehavior Detection in IoV"
     authors: "L Luo, C Liu, Z Xue, G Han"
@@ -111,11 +119,11 @@ items:
   - type: "conference"
     title: "ALADCP: Attention-Based Late-Fusion Anomaly Detection for V2V Collaborative Perception"
     authors: "G Liu, C Liu, Z Xue, P Han, C Lane, Y Sun, G Han"
-    venue: "2026 IEEE Wireless Communications and Networking Conference Workshops (WCNCW"
+    venue: "2026 IEEE Wireless Communications and Networking Conference Workshops (WCNCW), 1-6"
     year: 2026
     cited_by: 0
     scholar_url: "https://scholar.google.com/citations?view_op=view_citation&hl=zh-CN&user=QMijGnwAAAAJ&citation_for_view=QMijGnwAAAAJ:LkGwnXOMwfcC"
-    paper_url: "https://scholar.google.com/citations?view_op=view_citation&hl=zh-CN&user=QMijGnwAAAAJ&citation_for_view=QMijGnwAAAAJ:LkGwnXOMwfcC"
+    paper_url: "https://ieeexplore.ieee.org/document/11555628/"
   - type: "conference"
     title: "TA-Offline Integrated Cross-Domain Authentication for Low-Altitude IoV"
     authors: "Z Yuan, C Liu, Z Xue, P Han, L Xu, G Han"
@@ -125,13 +133,32 @@ items:
     scholar_url: "https://scholar.google.com/citations?view_op=view_citation&hl=zh-CN&user=QMijGnwAAAAJ&citation_for_view=QMijGnwAAAAJ:roLk4NBRz8UC"
     paper_url: "https://ieeexplore.ieee.org/abstract/document/11680225/"
   - type: "conference"
-    title: "A Dynamic Group Management and Authentication Scheme for Internet of Vehicles Using Chinese Remainder Theorem"
-    authors: "G Chen, C Liu, Z Xue, L Li, L Liu, G Han"
-    venue: "2025 IEEE 102nd Vehicular Technology Conference (VTC2025-Fall), 1-6"
-    year: 2025
+    title: "Blockchain-Free Conditional Anonymous Authentication Scheme Based on Dcvmerkle Tree for Uav-Assisted Internet of Vehicles"
+    authors: "X Li, C Liu, Z Xue, P Han, L Xu, G Han"
+    venue: "2026 IEEE 104th Vehicular Technology Conference (VTC2026-Fall), 1-6"
+    year: 2026
     cited_by: 0
-    scholar_url: "https://scholar.google.com/citations?view_op=view_citation&hl=zh-CN&user=QMijGnwAAAAJ&citation_for_view=QMijGnwAAAAJ:WF5omc3nYNoC"
-    paper_url: "https://ieeexplore.ieee.org/abstract/document/11310570/"
+    scholar_url: "https://scholar.google.com/citations?view_op=view_citation&hl=zh-CN&user=QMijGnwAAAAJ&citation_for_view=QMijGnwAAAAJ:UebtZRa9Y70C"
+    paper_url: "https://ieeexplore.ieee.org/document/11757791/"
+    added_on: "2026-12-01"
+  - type: "conference"
+    title: "AEGIS-IDS: Bridging Topological Perception and Compute Starvation in UAV-Assisted IoV"
+    authors: "S Lin, C Liu, Z Xue, Y Fu, L Xu, G Han"
+    venue: "2026 IEEE 104th Vehicular Technology Conference (VTC2026-Fall), 1-6"
+    year: 2026
+    cited_by: 0
+    scholar_url: "https://scholar.google.com/citations?view_op=view_citation&hl=zh-CN&user=QMijGnwAAAAJ&citation_for_view=QMijGnwAAAAJ:Se3iqnhoufwC"
+    paper_url: "https://ieeexplore.ieee.org/document/11758505/"
+    added_on: "2026-12-01"
+  - type: "conference"
+    title: "FLAG-IDS: A Federated Lightweight Attentive Granularity Intrusion Detection System for Low-Probability Attacks in IoV"
+    authors: "X Huang, C Liu, Z Xue, B Hu, L Xu, MUF Qaisar, G Han"
+    venue: "2026 IEEE 103rd Vehicular Technology Conference (VTC2026-Spring), 1-6"
+    year: 2026
+    cited_by: 0
+    scholar_url: "https://scholar.google.com/citations?view_op=view_citation&hl=zh-CN&user=QMijGnwAAAAJ&citation_for_view=QMijGnwAAAAJ:hqOjcs7Dif8C"
+    paper_url: "https://ieeexplore.ieee.org/document/11757678/"
+    added_on: "2026-12-01"
   - type: "conference"
     title: "Group-Rational KAN Enhanced Motion Transformers for Accurate and Multimodal Vehicle Trajectory Prediction"
     authors: "W Zhan, C Liu, Z Xue, L Xu, L Wang, H Chen, G Han"

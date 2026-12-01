@@ -70,6 +70,16 @@ redirect_from:
   </article>
   {% endfor %}
 </div>
+{% assign recent_pubs = site.data.publications.items | where_exp: "pub", "pub.added_on" | sort: "added_on" | reverse %}
+{% if recent_pubs.size > 0 %}
+<h2 id="recently-added-papers">Recently added papers</h2>
+<ul>
+  {% for pub in recent_pubs limit: 3 %}
+  <li><a href="{{ pub.paper_url | default: pub.scholar_url }}" target="_blank" rel="noopener noreferrer">{{ pub.title }}</a></li>
+  {% endfor %}
+</ul>
+{% endif %}
+
 - More papers: [full publication list](/publications/).
 
 <i class="fas fa-project-diagram" aria-hidden="true"></i> Projects

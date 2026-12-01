@@ -2,6 +2,7 @@
 """Update _data/publications.yml from a Google Scholar profile page.
 
 Usage:
+  python -m pip install "PyYAML>=6,<7"
   python scripts/update_scholar_publications.py --user QMijGnwAAAAJ
 """
 
@@ -17,6 +18,8 @@ import subprocess
 import sys
 import urllib.parse
 import urllib.request
+
+import yaml
 
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -100,8 +103,8 @@ def extract_user_from_config(config_path: pathlib.Path) -> str | None:
     return qm.group(1) if qm else None
 
 
-def build_scholar_url(user: str, lang: str) -> str:
-    query = urllib.parse.urlencode({"user": user, "hl": lang, "oi": "sra"})
+def build_scholar_url(user: str, lang: str, start: int = 0) -> str:
+    query = urllib.parse.urlencode({"user": user, "hl": lang, "cstart": start, "pagesize": 100})
     return f"https://scholar.google.com/citations?{query}"
 
 
@@ -259,11 +262,9 @@ def parse_profile_stats(page_html: str) -> dict[str, int]:
             first_col_values.append(int(nums[0]))
 
     keys = ["citations", "h_index", "i10_index"]
-    stats = {k: 0 for k in keys}
-    for i, key in enumerate(keys):
-        if i < len(first_col_values):
-            stats[key] = first_col_values[i]
-    return stats
+    if len(first_col_values) != len(keys):
+        return {}
+    return dict(zip(keys, first_col_values))
 
 
 def to_absolute_url(url: str) -> str:
@@ -303,34 +304,45 @@ def resolve_paper_url(scholar_url: str) -> str:
     return candidate or scholar_url
 
 
-def load_existing_paper_urls(path: pathlib.Path) -> dict[str, str]:
+def citation_id(url: str) -> str:
+    query = urllib.parse.urlsplit(html.unescape(url)).query
+    return urllib.parse.parse_qs(query)["citation_for_view"][0]
+
+
+def fetch_profile(user: str, lang: str) -> str:
+    pages = []
+    seen = set()
+    while True:
+        page = fetch_html(build_scholar_url(user, lang, len(seen)))
+        links = re.findall(r'<a href="([^"]+)" class="gsc_a_at">', page)
+        ids = {citation_id(link) for link in links}
+        if not ids or len(ids) != len(links) or seen.intersection(ids):
+            raise ValueError("Scholar returned a missing or repeated page of publications.")
+        pages.append(page)
+        seen.update(ids)
+        more = re.search(r'<button\b[^>]*\bid="gsc_bpf_more"[^>]*>', page)
+        if more is None:
+            raise ValueError("Could not verify that the Scholar publication list is complete.")
+        if re.search(r'\bdisabled\b', more.group()):
+            return "\n".join(pages)
+
+
+def load_existing_publications(path: pathlib.Path) -> dict[str, dict]:
     if not path.exists():
         return {}
-
-    urls: dict[str, str] = {}
-    current_title: str | None = None
-    for line in path.read_text(encoding="utf-8", errors="ignore").splitlines():
-        title_m = re.match(r'\s+title:\s+"(.*)"\s*$', line)
-        if title_m:
-            current_title = title_m.group(1).replace('\\"', '"').replace('\\\\', '\\')
-            continue
-
-        paper_m = re.match(r'\s+paper_url:\s+"(.*)"\s*$', line)
-        if paper_m and current_title:
-            urls[current_title.lower()] = paper_m.group(1).replace('\\"', '"').replace('\\\\', '\\')
-            current_title = None
-
-    return urls
+    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    return {citation_id(item["scholar_url"]): item for item in data.get("items", [])}
 
 
 def parse_publications(
     page_html: str,
     skip_paper_links: bool,
-    existing_paper_urls: dict[str, str] | None = None,
+    existing_publications: dict[str, dict] | None = None,
 ) -> list[dict[str, object]]:
     rows = re.findall(r'<tr class="gsc_a_tr">(.*?)</tr>', page_html, flags=re.S)
     items: list[dict[str, object]] = []
-    existing_paper_urls = existing_paper_urls or {}
+    existing_publications = existing_publications or {}
+    today = dt.date.today().isoformat()
 
     for row in rows:
         title_m = re.search(r'class="gsc_a_at">(.*?)</a>', row, flags=re.S)
@@ -349,8 +361,6 @@ def parse_publications(
         year = int(year_m.group(1)) if year_m else 0
         cited_by = int(cite_m.group(1)) if cite_m and cite_m.group(1).strip().isdigit() else 0
         scholar_url = "https://scholar.google.com" + link_m.group(1).replace("&amp;", "&")
-        paper_url = existing_paper_urls.get(title.lower(), scholar_url) if skip_paper_links else resolve_paper_url(scholar_url)
-
         if not venue:
             continue
         if "beamer" in title.lower():
@@ -359,6 +369,21 @@ def parse_publications(
         pub_type = classify_pub_type(venue)
         if pub_type not in {"journal", "conference"}:
             continue
+
+        previous = existing_publications.get(citation_id(scholar_url), {})
+        if previous.get("title", "").casefold() == title.casefold():
+            title = previous["title"]
+        # Scholar often abbreviates venues or omits the final volume and pages.
+        saved_venue = previous.get("venue", "")
+        if saved_venue.startswith(venue) and len(saved_venue) > len(venue):
+            venue = saved_venue
+            year = previous["year"]
+        scholar_url = previous.get("scholar_url", scholar_url)
+        paper_url = previous.get("paper_url", scholar_url)
+        if not skip_paper_links:
+            resolved = resolve_paper_url(scholar_url)
+            if resolved != scholar_url:
+                paper_url = resolved
 
         items.append(
             {
@@ -370,6 +395,7 @@ def parse_publications(
                 "cited_by": cited_by,
                 "scholar_url": scholar_url,
                 "paper_url": paper_url,
+                "added_on": previous.get("added_on") if previous else today,
             }
         )
 
@@ -399,6 +425,8 @@ def dump_yaml(items: list[dict[str, object]], stats: dict[str, int], output_path
         lines.append(f'    cited_by: {int(item["cited_by"])}')
         lines.append(f'    scholar_url: {yq(str(item["scholar_url"]))}')
         lines.append(f'    paper_url: {yq(str(item["paper_url"]))}')
+        if item.get("added_on"):
+            lines.append(f'    added_on: {yq(str(item["added_on"]))}')
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -416,16 +444,15 @@ def main() -> int:
         return 1
 
     url = build_scholar_url(user, args.lang)
-    page_html = fetch_html(url)
+    page_html = fetch_profile(user, args.lang)
     stats = parse_profile_stats(page_html)
-    existing_paper_urls: dict[str, str] = {}
-    if args.skip_paper_links:
-        for existing_source in (output, DEFAULT_OUTPUT):
-            existing_paper_urls.update(load_existing_paper_urls(existing_source))
-    items = parse_publications(page_html, args.skip_paper_links, existing_paper_urls)
+    existing = load_existing_publications(DEFAULT_OUTPUT)
+    if output != DEFAULT_OUTPUT:
+        existing.update(load_existing_publications(output))
+    items = parse_publications(page_html, args.skip_paper_links, existing)
 
-    if not items:
-        print("Error: no publication rows parsed from Scholar page.")
+    if not stats or not items:
+        print("Error: incomplete Scholar profile statistics or publication list.")
         return 2
 
     dump_yaml(items, stats, output)
