@@ -73,6 +73,24 @@ redirect_from:
 
 - More papers: [full publication list](/publications/).
 
+{% if site.data.grants.size > 0 %}
+<section aria-labelledby="grants">
+  <h2 id="grants"><i class="fas fa-trophy" aria-hidden="true"></i> Grants</h2>
+  <ul>
+    {% for grant in site.data.grants %}
+    <li>
+      <strong>{{ grant.program | escape }} ({{ grant.year | escape }})</strong><br>
+      {{ grant.title | escape }}<br>
+      {% if grant.title_zh %}<span lang="zh-Hans">{{ grant.title_zh | escape }}</span><br>{% endif %}
+      {% if grant.role %}{{ grant.role | escape }} · {% endif %}
+      {{ grant.status | escape }}{% if grant.amount %} ({{ grant.amount | escape }}){% endif %}
+      {% if grant.source_url %} · <a href="{{ grant.source_url | escape }}">Public notice</a>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
 <i class="fas fa-project-diagram" aria-hidden="true"></i> Projects
 ------
 - Performance Fairness and Isolation Algorithms for Multi-Tenant Enterprise SSDs
